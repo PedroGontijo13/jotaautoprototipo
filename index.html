@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Jota Auto Peças — Multimarcas · Belo Horizonte</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Autopeças para todas as marcas em Belo Horizonte. Envie a placa ou o nome da peça e receba o orçamento no WhatsApp — atendimento direto, preço fechado e a peça reservada para você.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="styles.css">
+<style>
+  [data-reveal] { opacity: 0; transform: translateY(28px); transition: opacity .9s cubic-bezier(.2,.7,.2,1), transform .9s cubic-bezier(.2,.7,.2,1); }
+  [data-reveal="left"] { transform: translateX(-40px); }
+  [data-reveal="scale"] { transform: scale(.94); }
+  [data-reveal][data-in] { opacity: 1; transform: none; }
+  [data-line] { display: block; overflow: hidden; }
+  [data-line] > span { display: block; transform: translateY(110%); animation: lineUp 1s cubic-bezier(.2,.8,.2,1) forwards; }
+  @keyframes lineUp { to { transform: translateY(0); } }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes scan { 0% { transform: translateY(-10%); opacity: 0; } 10% { opacity: 1; } 90% { opacity: 1; } 100% { transform: translateY(110%); opacity: 0; } }
+  @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  @keyframes drift { from { background-position: 0 0; } to { background-position: 48px 48px; } }
+  @keyframes pulse { 0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-accent) 55%, transparent); } 70% { box-shadow: 0 0 0 18px transparent; } }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } [data-reveal] { opacity: 1; transform: none; } [data-line] > span { transform: none; } }
+
+  .nav { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 28px; padding: 12px clamp(20px, 5vw, 72px); background: color-mix(in srgb, var(--color-bg) 88%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--color-divider); }
+  .nav-links { display: flex; gap: 22px; margin-left: auto; font-size: 14px; font-weight: 500; letter-spacing: .04em; text-transform: uppercase; }
+  .nav-links a { color: var(--color-accent-700); }
+
+  .hero { position: relative; background: var(--color-accent-900); color: var(--color-bg); overflow: hidden; }
+  .hero-grid { position: absolute; inset: 0; background-image: linear-gradient(color-mix(in srgb, var(--color-accent-400) 14%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in srgb, var(--color-accent-400) 14%, transparent) 1px, transparent 1px); background-size: 48px 48px; animation: drift 14s linear infinite; }
+  .hero-scan { position: absolute; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, transparent, var(--color-accent-300), transparent); animation: scan 7s linear infinite; opacity: .8; }
+  .hero-mark { position: absolute; right: clamp(-120px, -8vw, -40px); top: 50%; width: clamp(360px, 44vw, 720px); height: clamp(360px, 44vw, 720px); transform: translateY(-50%); opacity: .12; pointer-events: none; }
+  .hero-mark img { width: 100%; height: 100%; object-fit: contain; filter: invert(1); mix-blend-mode: screen; }
+  .hero-inner { position: relative; max-width: 1440px; margin: 0 auto; padding: clamp(72px, 11vw, 150px) clamp(20px, 5vw, 72px) clamp(60px, 8vw, 110px); display: grid; gap: 32px; }
+  .hero-badge { display: flex; align-items: center; gap: 14px; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; font-weight: 600; color: var(--color-accent-300); animation: fadeIn 1.2s .2s both; }
+  .hero-title { font-family: var(--font-heading); font-weight: 600; font-size: clamp(52px, 8.4vw, 124px); line-height: 1.0; letter-spacing: .01em; text-transform: uppercase; margin: 0 0 0 -0.05em; max-width: 14ch; }
+  .hero-sub { font-size: clamp(16px, 1.4vw, 19px); line-height: 1.55; max-width: 56ch; margin: 0; color: color-mix(in srgb, var(--color-bg) 82%, transparent); animation: fadeIn 1.2s .7s both; }
+  .hero-cta { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; animation: fadeIn 1.2s .9s both; }
+  .hero-cta .btn-primary { padding: 16px 26px; font-size: 16px; animation: pulse 2.6s ease-out infinite; }
+  .btn-ghost-hero { color: var(--color-bg); border-color: color-mix(in srgb, var(--color-bg) 40%, transparent); padding: 16px 22px; font-size: 16px; }
+  .btn-ghost-hero:hover { background: color-mix(in srgb, var(--color-bg) 10%, transparent); }
+  .hero-phone { font-size: 14px; color: color-mix(in srgb, var(--color-bg) 65%, transparent); letter-spacing: .04em; }
+  .marquee-wrap { position: relative; border-top: 1px solid color-mix(in srgb, var(--color-accent-300) 25%, transparent); overflow: hidden; padding: 14px 0; font-family: var(--font-heading); font-weight: 600; font-size: 20px; letter-spacing: .14em; text-transform: uppercase; color: var(--color-accent-300); }
+  .marquee-track { display: flex; gap: 0; width: max-content; animation: marquee 28s linear infinite; }
+  .marquee-set { display: flex; gap: 48px; padding-right: 48px; white-space: nowrap; }
+
+  section { max-width: 1440px; margin: 0 auto; padding: clamp(56px, 8vw, 96px) clamp(20px, 5vw, 72px) 0; }
+  .kicker { display: block; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; font-weight: 600; color: var(--color-accent-700); margin-bottom: 12px; }
+  .rule { height: 1px; border: 0; margin: 0 0 32px; background: var(--color-divider); }
+  h2.section-title { font-family: var(--font-heading); font-weight: 600; font-size: clamp(34px, 4.4vw, 60px); line-height: 1.02; letter-spacing: .01em; text-transform: uppercase; margin: 0 0 44px -0.04em; max-width: 18ch; }
+
+  .fiche { position: relative; border: 1px solid var(--color-divider); }
+  .fiche-head { display: flex; flex-wrap: wrap; border-bottom: 1px solid var(--color-divider); font-size: 13px; letter-spacing: .08em; text-transform: uppercase; font-weight: 600; line-height: 24px; }
+  .fiche-head span { padding: 12px 24px; }
+  .fiche-head span + span { border-left: 1px solid var(--color-divider); color: color-mix(in srgb, var(--color-text) 70%, transparent); white-space: nowrap; }
+  .fiche-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+  .fiche-cell { padding: 28px 24px; border-right: 1px solid var(--color-divider); border-bottom: 1px solid var(--color-divider); }
+  .fiche-cell:last-child { border-right: none; }
+  .fiche-cell .label { display: block; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; font-weight: 600; color: var(--color-accent-700); }
+  .fiche-cell .value { display: block; margin-top: 10px; font-family: var(--font-heading); font-weight: 600; font-size: clamp(44px, 5vw, 64px); line-height: 1; font-feature-settings: 'tnum' 1; }
+  .fiche-cell .caption { display: block; margin-top: 8px; font-size: 14px; color: color-mix(in srgb, var(--color-text) 70%, transparent); }
+  .fiche-foot { margin: 0; padding: 12px 24px; font-size: 13px; line-height: 24px; color: color-mix(in srgb, var(--color-text) 70%, transparent); }
+
+  .lines-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: clamp(24px, 3vw, 48px); }
+  .line-card { position: relative; display: block; border: 1px solid var(--color-divider); padding: 28px 24px; color: var(--color-text); transition: transform .5s cubic-bezier(.2,.7,.2,1), background .4s; }
+  .line-card:hover { transform: translateY(-8px); background: var(--color-accent-100); }
+  .line-card svg { color: var(--color-accent-700); }
+  .line-kicker { display: block; margin-top: 22px; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; font-weight: 600; color: var(--color-accent-700); }
+  .line-title { font-family: var(--font-heading); font-weight: 600; font-size: 30px; line-height: 1; letter-spacing: .02em; text-transform: uppercase; margin: 8px 0 0; }
+  .line-body { font-size: 15px; line-height: 1.6; margin: 14px 0 0; color: color-mix(in srgb, var(--color-text) 78%, transparent); }
+  .line-link { display: inline-flex; align-items: center; gap: 8px; margin-top: 22px; font-size: 14px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--color-accent-700); }
+
+  .steps-layout { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 40px clamp(24px, 5vw, 96px); align-items: start; }
+  .steps-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; border-top: 1px solid var(--color-divider); }
+  .step { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 20px; padding: 28px 0; border-bottom: 1px solid var(--color-divider); }
+  .step-num { font-family: var(--font-heading); font-weight: 600; font-size: 48px; line-height: 1; color: var(--color-accent-700); font-feature-settings: 'tnum' 1; }
+  .step h3 { font-family: var(--font-heading); font-weight: 600; font-size: 26px; line-height: 1; letter-spacing: .02em; text-transform: uppercase; margin: 0; }
+  .step p { font-size: 15px; line-height: 1.6; margin: 10px 0 0; color: color-mix(in srgb, var(--color-text) 78%, transparent); }
+
+  .store-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px clamp(24px, 5vw, 96px); align-items: center; }
+  .store-figure { position: relative; margin: 0; border: 1px solid var(--color-divider); aspect-ratio: 3 / 4; max-height: 640px; overflow: hidden; }
+  .store-figure img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 1.2s cubic-bezier(.2,.7,.2,1); }
+  .store-figure:hover img { transform: scale(1.04); }
+  dl.store-info { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 14px 14px; margin: 30px 0 0; font-size: 15px; line-height: 1.5; }
+  dl.store-info svg { color: var(--color-accent-700); margin-top: 2px; }
+  dl.store-info dt { font-weight: 600; }
+  dl.store-info dd { margin: 0; color: color-mix(in srgb, var(--color-text) 78%, transparent); }
+  dl.store-info dd a { color: var(--color-accent-700); text-decoration: underline; text-underline-offset: 3px; }
+
+  .closer { margin: clamp(72px, 10vw, 128px) 0 0; background: var(--color-accent-900); color: var(--color-bg); position: relative; overflow: hidden; }
+  .closer-grid { position: absolute; inset: 0; background-image: linear-gradient(color-mix(in srgb, var(--color-accent-400) 12%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in srgb, var(--color-accent-400) 12%, transparent) 1px, transparent 1px); background-size: 48px 48px; animation: drift 18s linear infinite reverse; }
+  .closer-inner { position: relative; max-width: 1440px; margin: 0 auto; padding: clamp(64px, 9vw, 120px) clamp(20px, 5vw, 72px); display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 40px; align-items: center; }
+  .closer-inner h2 { font-family: var(--font-heading); font-weight: 600; font-size: clamp(40px, 6vw, 88px); line-height: 1; letter-spacing: .01em; text-transform: uppercase; margin: 0 0 0 -0.04em; max-width: 12ch; }
+  .closer-cta { display: grid; gap: 18px; justify-items: start; }
+  .closer-cta p { font-size: 17px; line-height: 1.55; margin: 0; max-width: 40ch; color: color-mix(in srgb, var(--color-bg) 80%, transparent); }
+  .closer-cta .btn-primary { padding: 18px 30px; font-size: 17px; animation: pulse 2.6s ease-out infinite; }
+  .closer-phone { font-size: 14px; color: color-mix(in srgb, var(--color-bg) 60%, transparent); letter-spacing: .04em; }
+  footer.site-footer { position: relative; border-top: 1px solid color-mix(in srgb, var(--color-accent-300) 22%, transparent); max-width: 1440px; margin: 0 auto; padding: 22px clamp(20px, 5vw, 72px); display: flex; flex-wrap: wrap; gap: 12px 24px; justify-content: space-between; font-size: 13px; color: color-mix(in srgb, var(--color-bg) 62%, transparent); }
+
+  .wa-fab { position: fixed; right: 22px; bottom: 22px; z-index: 30; width: 60px; height: 60px; display: grid; place-items: center; background: var(--color-accent); color: #fff; border: 1px solid var(--color-accent-700); box-shadow: var(--shadow-lg); animation: pulse 2.6s ease-out infinite; transition: transform .3s, background .3s; }
+  .wa-fab:hover { transform: translateY(-4px); background: var(--color-accent-600); }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <a href="#topo" style="display: flex; align-items: center; gap: 12px; color: var(--color-text);">
+    <img src="uploads/jotalogo.jpeg" alt="Jota" width="34" height="34" style="object-fit: cover; mix-blend-mode: multiply;">
+    <span style="font-family: var(--font-heading); font-weight: 600; font-size: 20px; letter-spacing: .06em; text-transform: uppercase;">Jota Auto Peças</span>
+  </a>
+  <div class="nav-links">
+    <a href="#linhas">Linhas</a>
+    <a href="#como">Orçamento</a>
+    <a href="#loja">Loja</a>
+  </div>
+  <a class="btn btn-primary" data-wa data-wa-msg="geral" href="#" target="_blank" rel="noopener" style="white-space: nowrap;">Orçamento no WhatsApp</a>
+</nav>
+
+<section id="topo" class="hero" style="padding: 0;">
+  <div aria-hidden="true" class="hero-grid"></div>
+  <div aria-hidden="true" class="hero-scan"></div>
+  <div aria-hidden="true" class="hero-mark">
+    <img src="uploads/jotalogo.jpeg" alt="">
+  </div>
+  <div class="hero-inner">
+    <div class="hero-badge">
+      <span style="display: inline-flex; gap: 2px; color: var(--color-accent-200);">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+      </span>
+      <span>4,9 no Google · 62 avaliações · Multimarcas</span>
+    </div>
+    <h1 class="hero-title">
+      <span data-line><span style="animation-delay: .1s;">A peça certa,</span></span>
+      <span data-line><span style="animation-delay: .25s;">sem rodeio.</span></span>
+      <span data-line><span style="animation-delay: .4s; color: var(--color-accent-300); font-size: .62em; line-height: 1.15; display: block; margin-top: .12em;">Motor · Lataria · Mecânica.</span></span>
+    </h1>
+    <p class="hero-sub">Autopeças para todas as marcas em Belo Horizonte. Envie a placa ou o nome da peça e receba o orçamento no WhatsApp — atendimento direto, preço fechado e a peça reservada para você.</p>
+    <div class="hero-cta">
+      <a class="btn btn-primary blueprint" data-wa data-wa-msg="geral" href="#" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 10px;">
+        <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"></path></svg>
+        Pedir orçamento no WhatsApp
+      </a>
+      <a class="btn btn-ghost-hero" href="#linhas">Ver linhas</a>
+      <span class="hero-phone">(31) 3411-2122</span>
+    </div>
+  </div>
+  <div aria-hidden="true" class="marquee-wrap">
+    <div class="marquee-track">
+      <span class="marquee-set"><span>Motor</span><span>+</span><span>Lataria</span><span>+</span><span>Mecânica</span><span>+</span><span>Suspensão</span><span>+</span><span>Freios</span><span>+</span><span>Elétrica</span><span>+</span><span>Arrefecimento</span><span>+</span><span>Multimarcas</span><span>+</span></span>
+      <span class="marquee-set"><span>Motor</span><span>+</span><span>Lataria</span><span>+</span><span>Mecânica</span><span>+</span><span>Suspensão</span><span>+</span><span>Freios</span><span>+</span><span>Elétrica</span><span>+</span><span>Arrefecimento</span><span>+</span><span>Multimarcas</span><span>+</span></span>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top: clamp(56px, 8vw, 96px);">
+  <div class="fiche blueprint" data-reveal="scale">
+    <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+    <header class="fiche-head">
+      <span style="flex: 1; min-width: 16ch;">Jota Auto Peças — ficha da loja</span>
+      <span>BH · MG</span>
+      <span>Folha 01</span>
+    </header>
+    <div class="fiche-grid">
+      <div class="fiche-cell">
+        <span class="label">01 · Avaliação Google</span>
+        <span class="value" id="rating-value">0,0</span>
+        <span class="caption">de 5 estrelas</span>
+      </div>
+      <div class="fiche-cell">
+        <span class="label">02 · Clientes que avaliaram</span>
+        <span class="value" id="reviews-value">0</span>
+        <span class="caption">avaliações públicas</span>
+      </div>
+      <div class="fiche-cell">
+        <span class="label">03 · Linhas</span>
+        <span class="value">03</span>
+        <span class="caption">motor, lataria e mecânica</span>
+      </div>
+      <div class="fiche-cell">
+        <span class="label">04 · Marcas</span>
+        <span class="value">Todas</span>
+        <span class="caption">nacionais e importadas</span>
+      </div>
+    </div>
+    <p class="fiche-foot">Orçamentos respondidos no WhatsApp em horário comercial.</p>
+  </div>
+</section>
+
+<section id="linhas">
+  <div data-reveal>
+    <span class="kicker">02 · O que temos na prateleira</span>
+    <hr class="rule">
+    <h2 class="section-title">Três linhas. Uma loja que responde.</h2>
+  </div>
+  <div class="lines-grid">
+    <a class="line-card blueprint" data-wa data-wa-msg="motor" href="#" target="_blank" rel="noopener" data-reveal>
+      <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+      <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m12 14 4-4"></path><path d="M3.34 19a10 10 0 1 1 17.32 0"></path></svg>
+      <span class="line-kicker">Linha 01</span>
+      <h3 class="line-title">Motor</h3>
+      <p class="line-body">Cabeçote, juntas, correias, bombas, velas, bobinas, sensores e componentes internos. Da retífica à troca rápida.</p>
+      <span class="line-link">Orçar motor <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span>
+    </a>
+    <a class="line-card blueprint" data-wa data-wa-msg="lataria" href="#" target="_blank" rel="noopener" data-reveal style="transition-delay: .15s;">
+      <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+      <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"></path><circle cx="7" cy="17" r="2"></circle><path d="M9 17h6"></path><circle cx="17" cy="17" r="2"></circle></svg>
+      <span class="line-kicker">Linha 02</span>
+      <h3 class="line-title">Lataria</h3>
+      <p class="line-body">Para-choques, faróis, lanternas, grades, capôs, para-lamas, retrovisores e portas. Encaixe original, sem gambiarra.</p>
+      <span class="line-link">Orçar lataria <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span>
+    </a>
+    <a class="line-card blueprint" data-wa data-wa-msg="mecanica" href="#" target="_blank" rel="noopener" data-reveal style="transition-delay: .3s;">
+      <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+      <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></svg>
+      <span class="line-kicker">Linha 03</span>
+      <h3 class="line-title">Mecânica</h3>
+      <p class="line-body">Suspensão, freios, embreagem, direção, rolamentos, amortecedores e filtros. Peças de reposição para o dia a dia da oficina.</p>
+      <span class="line-link">Orçar mecânica <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span>
+    </a>
+  </div>
+</section>
+
+<section id="como">
+  <div data-reveal>
+    <span class="kicker">03 · Orçamento em três passos</span>
+    <hr class="rule">
+  </div>
+  <div class="steps-layout">
+    <div data-reveal="left">
+      <h2 class="section-title" style="margin-bottom: 0;">Mande a placa. A gente acha a peça.</h2>
+      <p style="font-size: 16px; line-height: 1.6; margin: 22px 0 0; max-width: 44ch; color: color-mix(in srgb, var(--color-text) 78%, transparent);">Sem cadastro, sem formulário. Uma mensagem no WhatsApp e você recebe preço, disponibilidade e prazo — direto de quem conhece o balcão.</p>
+      <a class="btn btn-primary blueprint" data-wa data-wa-msg="geral" href="#" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 10px; margin-top: 30px;">
+        <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+        Começar orçamento
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+      </a>
+    </div>
+    <ol class="steps-list">
+      <li class="step" data-reveal style="transition-delay: .1s;">
+        <span class="step-num">01</span>
+        <div>
+          <h3>Envie a placa ou a peça</h3>
+          <p>Placa do veículo, foto da peça antiga ou o nome. Com a placa, identificamos ano, motor e versão exatos.</p>
+        </div>
+      </li>
+      <li class="step" data-reveal style="transition-delay: .25s;">
+        <span class="step-num">02</span>
+        <div>
+          <h3>Receba preço e prazo</h3>
+          <p>Opções original e paralela quando houver, com valor fechado e disponibilidade real de estoque.</p>
+        </div>
+      </li>
+      <li class="step" data-reveal style="transition-delay: .4s;">
+        <span class="step-num">03</span>
+        <div>
+          <h3>Retire na loja ou receba</h3>
+          <p>Peça reservada no seu nome na Av. Dom Pedro II. Entrega para oficinas da região sob consulta.</p>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section id="loja">
+  <div class="store-grid">
+    <figure class="store-figure blueprint duotone" data-reveal="scale">
+      <img src="uploads/fachadajota.webp" alt="Fachada da Jota Auto Peças à noite, Av. Dom Pedro II">
+      <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+    </figure>
+    <div data-reveal>
+      <span class="kicker">04 · A loja</span>
+      <hr class="rule">
+      <h2 class="section-title" style="margin-bottom: 0;">Av. Dom Pedro II, 4052</h2>
+      <p style="font-size: 16px; line-height: 1.6; margin: 20px 0 0; max-width: 44ch; color: color-mix(in srgb, var(--color-text) 78%, transparent);">Monsenhor Messias, Belo Horizonte — MG · CEP 30720-460. Balcão de atendimento com estoque na loja e retirada imediata.</p>
+      <dl class="store-info">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+        <div><dt>Horário</dt><dd>Segunda a sexta, 8h às 18h · Sábado, 8h às 12h</dd></div>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+        <div><dt>Telefone e WhatsApp</dt><dd>(31) 3411-2122</dd></div>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+        <div><dt>Como chegar</dt><dd><a href="https://www.google.com/maps/search/?api=1&query=Av.+Dom+Pedro+II,+4052+-+Monsenhor+Messias,+Belo+Horizonte+-+MG" target="_blank" rel="noopener">Abrir no Google Maps</a></dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="closer">
+  <div aria-hidden="true" class="closer-grid"></div>
+  <div class="closer-inner">
+    <div data-reveal="left">
+      <span class="kicker" style="color: var(--color-accent-300);">05 · Fale com o balcão</span>
+      <h2>Seu orçamento em uma mensagem.</h2>
+    </div>
+    <div class="closer-cta" data-reveal style="transition-delay: .2s;">
+      <p>Atendimento em horário comercial. Envie a placa, a foto da peça ou apenas descreva o problema.</p>
+      <a class="btn btn-primary blueprint" data-wa data-wa-msg="geral" href="#" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 10px;">
+        <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"></path></svg>
+        Pedir orçamento no WhatsApp
+      </a>
+      <span class="closer-phone">(31) 3411-2122 · Av. Dom Pedro II, 4052 · BH</span>
+    </div>
+  </div>
+  <footer class="site-footer">
+    <span>© 2026 Jota Auto Peças — Multimarcas</span>
+    <span>Motor · Lataria · Mecânica</span>
+  </footer>
+</section>
+
+<a class="wa-fab blueprint" data-wa data-wa-msg="geral" href="#" target="_blank" rel="noopener" aria-label="Orçamento no WhatsApp">
+  <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"></path></svg>
+</a>
+
+<script src="script.js"></script>
+</body>
+</html>
