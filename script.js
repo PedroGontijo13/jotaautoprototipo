@@ -35,6 +35,24 @@
     revealEls.forEach((el) => el.setAttribute("data-in", ""));
   }
 
+  const waFab = document.querySelector(".wa-fab");
+  const hero = document.getElementById("topo");
+  if (waFab && hero) {
+    if ("IntersectionObserver" in window) {
+      const fabIo = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            waFab.classList.toggle("is-visible", !entry.isIntersecting);
+          });
+        },
+        { threshold: 0 }
+      );
+      fabIo.observe(hero);
+    } else {
+      waFab.classList.add("is-visible");
+    }
+  }
+
   const STOCK_ITEMS = [
     { type: "video", src: "images/video-estoque-1.mp4", caption: "Estoque em vídeo", tilt: -5, rise: 0 },
     { type: "image", src: "images/estoque-cdf.jpeg", alt: "Estoque de peças CDF", caption: "Estoque CDF", tilt: 3, rise: 22 },

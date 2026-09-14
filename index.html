@@ -34,7 +34,7 @@
     .nav a[href="#topo"] span { display: none; }
   }
 
-  .hero { position: relative; background: var(--color-accent-900); color: var(--color-bg); overflow: hidden; }
+  .hero { position: relative; max-width: none; width: 100%; margin: 0; background: var(--color-accent-900); color: var(--color-bg); overflow: hidden; }
   .hero-grid { position: absolute; inset: 0; background-image: linear-gradient(color-mix(in srgb, var(--color-accent-400) 14%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in srgb, var(--color-accent-400) 14%, transparent) 1px, transparent 1px); background-size: 48px 48px; animation: drift 14s linear infinite; }
   .hero-scan { position: absolute; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, transparent, var(--color-accent-300), transparent); animation: scan 7s linear infinite; opacity: .8; }
   .hero-mark { position: absolute; right: clamp(-120px, -8vw, -40px); top: 50%; width: clamp(360px, 44vw, 720px); height: clamp(360px, 44vw, 720px); transform: translateY(-50%); opacity: .12; pointer-events: none; }
@@ -95,10 +95,11 @@
   dl.store-info dd { margin: 0; color: color-mix(in srgb, var(--color-text) 78%, transparent); }
   dl.store-info dd a { color: var(--color-accent-700); text-decoration: underline; text-underline-offset: 3px; }
 
-  .stock-carousel { overflow: hidden; margin: 0 clamp(-20px, -5vw, -72px); padding: 8px 0 0; -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+  .stock-carousel { overflow: hidden; position: relative; left: 50%; right: 50%; width: 100vw; margin-left: -50vw; margin-right: -50vw; padding: 8px 0 0; -webkit-mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent); mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent); }
   .stock-track { display: flex; width: max-content; animation: stockScroll 46s linear infinite; }
   .stock-track:hover { animation-play-state: paused; }
   .stock-set { display: flex; align-items: flex-start; gap: 26px; padding: 34px clamp(20px, 5vw, 72px) 34px 0; }
+  .stock-set:first-child { padding-left: clamp(20px, 5vw, 72px); }
   .stock-card { position: relative; flex: 0 0 auto; width: clamp(170px, 19vw, 250px); aspect-ratio: 3 / 4; margin: 0; border: 1px solid var(--color-divider); background: var(--color-accent-100); overflow: hidden; box-shadow: var(--shadow-lg); transform: rotate(var(--tilt, 0deg)) translateY(var(--rise, 0px)); transition: transform .5s cubic-bezier(.2,.7,.2,1), box-shadow .5s; will-change: transform; }
   .stock-card:hover { transform: rotate(0deg) translateY(calc(var(--rise, 0px) - 6px)) scale(1.05); z-index: 2; box-shadow: 0 20px 44px color-mix(in srgb, #2b2b2d 30%, transparent); }
   .stock-card video, .stock-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -107,7 +108,7 @@
   @keyframes stockScroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
   @media (max-width: 640px) { .stock-set { gap: 16px; } }
 
-  .closer { margin: clamp(72px, 10vw, 128px) 0 0; background: var(--color-accent-900); color: var(--color-bg); position: relative; overflow: hidden; }
+  .closer { max-width: none; width: 100%; margin: clamp(72px, 10vw, 128px) 0 0; background: var(--color-accent-900); color: var(--color-bg); position: relative; overflow: hidden; }
   .closer-grid { position: absolute; inset: 0; background-image: linear-gradient(color-mix(in srgb, var(--color-accent-400) 12%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in srgb, var(--color-accent-400) 12%, transparent) 1px, transparent 1px); background-size: 48px 48px; animation: drift 18s linear infinite reverse; }
   .closer-inner { position: relative; max-width: 1440px; margin: 0 auto; padding: clamp(64px, 9vw, 120px) clamp(20px, 5vw, 72px); display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 40px; align-items: center; }
   .closer-inner h2 { font-family: var(--font-heading); font-weight: 600; font-size: clamp(40px, 6vw, 88px); line-height: 1; letter-spacing: .01em; text-transform: uppercase; margin: 0 0 0 -0.04em; max-width: 12ch; }
@@ -117,8 +118,9 @@
   .closer-phone { font-size: 14px; color: color-mix(in srgb, var(--color-bg) 60%, transparent); letter-spacing: .04em; }
   footer.site-footer { position: relative; border-top: 1px solid color-mix(in srgb, var(--color-accent-300) 22%, transparent); max-width: 1440px; margin: 0 auto; padding: 22px clamp(20px, 5vw, 72px); display: flex; flex-wrap: wrap; gap: 12px 24px; justify-content: space-between; font-size: 13px; color: color-mix(in srgb, var(--color-bg) 62%, transparent); }
 
-  .wa-fab { position: fixed; right: 22px; bottom: 22px; z-index: 30; width: 60px; height: 60px; display: grid; place-items: center; background: var(--color-accent); color: #fff; border: 1px solid var(--color-accent-700); box-shadow: var(--shadow-lg); animation: pulse 2.6s ease-out infinite; transition: transform .3s, background .3s; }
-  .wa-fab:hover { transform: translateY(-4px); background: var(--color-accent-600); }
+  .wa-fab { position: fixed; right: 22px; bottom: 22px; z-index: 30; width: 60px; height: 60px; display: grid; place-items: center; background: var(--color-accent); color: #fff; border: 1px solid var(--color-accent-700); box-shadow: var(--shadow-lg); opacity: 0; transform: translateY(24px) scale(.7); pointer-events: none; transition: opacity .5s cubic-bezier(.2,.8,.2,1), transform .5s cubic-bezier(.34,1.4,.64,1), background .3s; }
+  .wa-fab.is-visible { opacity: 1; transform: none; pointer-events: auto; animation: pulse 2.6s ease-out infinite; }
+  .wa-fab.is-visible:hover { transform: translateY(-4px); background: var(--color-accent-600); }
 </style>
 </head>
 <body>
