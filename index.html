@@ -25,6 +25,14 @@
   .nav { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 28px; padding: 12px clamp(20px, 5vw, 72px); background: color-mix(in srgb, var(--color-bg) 88%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--color-divider); }
   .nav-links { display: flex; gap: 22px; margin-left: auto; font-size: 14px; font-weight: 500; letter-spacing: .04em; text-transform: uppercase; }
   .nav-links a { color: var(--color-accent-700); }
+  @media (max-width: 760px) {
+    .nav { flex-wrap: wrap; gap: 12px; padding: 12px 16px; }
+    .nav-links { display: none; }
+    .nav .btn { margin-left: auto; padding: 10px 14px; font-size: 13px; }
+  }
+  @media (max-width: 400px) {
+    .nav a[href="#topo"] span { display: none; }
+  }
 
   .hero { position: relative; background: var(--color-accent-900); color: var(--color-bg); overflow: hidden; }
   .hero-grid { position: absolute; inset: 0; background-image: linear-gradient(color-mix(in srgb, var(--color-accent-400) 14%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in srgb, var(--color-accent-400) 14%, transparent) 1px, transparent 1px); background-size: 48px 48px; animation: drift 14s linear infinite; }
