@@ -95,6 +95,18 @@
   dl.store-info dd { margin: 0; color: color-mix(in srgb, var(--color-text) 78%, transparent); }
   dl.store-info dd a { color: var(--color-accent-700); text-decoration: underline; text-underline-offset: 3px; }
 
+  .stock-carousel { overflow: hidden; margin: 0 clamp(-20px, -5vw, -72px); padding: 8px 0 0; -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+  .stock-track { display: flex; width: max-content; animation: stockScroll 46s linear infinite; }
+  .stock-track:hover { animation-play-state: paused; }
+  .stock-set { display: flex; align-items: flex-start; gap: 26px; padding: 34px clamp(20px, 5vw, 72px) 34px 0; }
+  .stock-card { position: relative; flex: 0 0 auto; width: clamp(170px, 19vw, 250px); aspect-ratio: 3 / 4; margin: 0; border: 1px solid var(--color-divider); background: var(--color-accent-100); overflow: hidden; box-shadow: var(--shadow-lg); transform: rotate(var(--tilt, 0deg)) translateY(var(--rise, 0px)); transition: transform .5s cubic-bezier(.2,.7,.2,1), box-shadow .5s; will-change: transform; }
+  .stock-card:hover { transform: rotate(0deg) translateY(calc(var(--rise, 0px) - 6px)) scale(1.05); z-index: 2; box-shadow: 0 20px 44px color-mix(in srgb, #2b2b2d 30%, transparent); }
+  .stock-card video, .stock-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .stock-card figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 10px 12px; font-family: var(--font-heading); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; font-weight: 600; color: #f2f2f3; background: linear-gradient(0deg, rgba(10,10,10,.75), transparent); }
+  .stock-card .play-badge { position: absolute; top: 10px; right: 10px; width: 26px; height: 26px; display: grid; place-items: center; background: color-mix(in srgb, #0a0a0a 60%, transparent); color: #fff; border-radius: 50%; }
+  @keyframes stockScroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  @media (max-width: 640px) { .stock-set { gap: 16px; } }
+
   .closer { margin: clamp(72px, 10vw, 128px) 0 0; background: var(--color-accent-900); color: var(--color-bg); position: relative; overflow: hidden; }
   .closer-grid { position: absolute; inset: 0; background-image: linear-gradient(color-mix(in srgb, var(--color-accent-400) 12%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in srgb, var(--color-accent-400) 12%, transparent) 1px, transparent 1px); background-size: 48px 48px; animation: drift 18s linear infinite reverse; }
   .closer-inner { position: relative; max-width: 1440px; margin: 0 auto; padding: clamp(64px, 9vw, 120px) clamp(20px, 5vw, 72px); display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 40px; align-items: center; }
@@ -120,6 +132,7 @@
     <a href="#linhas">Linhas</a>
     <a href="#como">Orçamento</a>
     <a href="#loja">Loja</a>
+    <a href="#estoque">Estoque</a>
   </div>
   <a class="btn btn-primary" data-wa data-wa-msg="geral" href="#" target="_blank" rel="noopener" style="white-space: nowrap;">Orçamento no WhatsApp</a>
 </nav>
@@ -297,11 +310,22 @@
   </div>
 </section>
 
+<section id="estoque">
+  <div data-reveal>
+    <span class="kicker">05 · Estoque em movimento</span>
+    <hr class="rule">
+    <h2 class="section-title">Peça em mãos. Estoque de verdade.</h2>
+  </div>
+  <div class="stock-carousel" data-reveal="scale">
+    <div class="stock-track" id="stock-track"></div>
+  </div>
+</section>
+
 <section class="closer">
   <div aria-hidden="true" class="closer-grid"></div>
   <div class="closer-inner">
     <div data-reveal="left">
-      <span class="kicker" style="color: var(--color-accent-300);">05 · Fale com o balcão</span>
+      <span class="kicker" style="color: var(--color-accent-300);">06 · Fale com o balcão</span>
       <h2>Seu orçamento em uma mensagem.</h2>
     </div>
     <div class="closer-cta" data-reveal style="transition-delay: .2s;">
