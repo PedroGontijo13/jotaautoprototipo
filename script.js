@@ -8,13 +8,30 @@
     mecanica: "Olá! Preciso de orçamento de peça de MECÂNICA. Placa/veículo: ",
   };
 
-  function waLink(msg) {
-    return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+  function sanitizeTag(value) {
+    return value
+      .toLowerCase()
+      .replace(/[^a-z0-9_-]+/g, "-")
+      .replace(/^-+|-+$/g, "");
+  }
+
+  function utmTag() {
+    const params = new URLSearchParams(window.location.search);
+    const source = params.get("utm_source");
+    if (!source) return null;
+    return `utm:${sanitizeTag(source)}`;
+  }
+
+  function waLink(msg, defaultTag) {
+    const tag = utmTag() || defaultTag;
+    const fullMsg = `[${tag}] ${msg}`;
+    return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(fullMsg)}`;
   }
 
   document.querySelectorAll("[data-wa]").forEach((el) => {
     const key = el.getAttribute("data-wa-msg") || "geral";
-    el.setAttribute("href", waLink(MESSAGES[key] || MESSAGES.geral));
+    const tag = el.getAttribute("data-wa-tag") || "site-hero";
+    el.setAttribute("href", waLink(MESSAGES[key] || MESSAGES.geral, tag));
   });
 
   const revealEls = document.querySelectorAll("[data-reveal]");
