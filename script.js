@@ -8,23 +8,42 @@
     mecanica: "Olá! Preciso de orçamento de peça de MECÂNICA. Placa/veículo: ",
   };
 
-  function sanitizeTag(value) {
-    return value
+  function slug(value) {
+    return String(value || "")
+      .normalize("NFD")
+      .replace(/[̀-ͯ]/g, "")
       .toLowerCase()
-      .replace(/[^a-z0-9_-]+/g, "-")
+      .replace(/[^a-z0-9-]+/g, "-")
       .replace(/^-+|-+$/g, "");
   }
 
-  function utmTag() {
-    const params = new URLSearchParams(window.location.search);
-    const source = params.get("utm_source");
-    if (!source) return null;
-    return `utm:${sanitizeTag(source)}`;
+  // Guarda os UTMs da primeira visita da sessão
+  (function captureUtm() {
+    try {
+      const p = new URLSearchParams(window.location.search);
+      if (!sessionStorage.getItem("utm") && (p.get("utm_source") || p.get("utm_campaign"))) {
+        sessionStorage.setItem(
+          "utm",
+          JSON.stringify({
+            source: p.get("utm_source") || "",
+            campaign: p.get("utm_campaign") || "",
+          })
+        );
+      }
+    } catch (e) {}
+  })();
+
+  function buildTag(base) {
+    let utm = {};
+    try {
+      utm = JSON.parse(sessionStorage.getItem("utm") || "{}");
+    } catch (e) {}
+    const parts = [slug(base), slug(utm.source), slug(utm.campaign)].filter(Boolean);
+    return parts.join("_").slice(0, 40);
   }
 
-  function waLink(msg, defaultTag) {
-    const tag = utmTag() || defaultTag;
-    const fullMsg = `[${tag}] ${msg}`;
+  function waLink(msg, base) {
+    const fullMsg = `[${buildTag(base)}] ${msg}`;
     return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(fullMsg)}`;
   }
 
