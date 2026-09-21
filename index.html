@@ -71,6 +71,14 @@
   .fiche-cell .caption { display: block; margin-top: 8px; font-size: 14px; color: color-mix(in srgb, var(--color-text) 70%, transparent); }
   .fiche-foot { margin: 0; padding: 12px 24px; font-size: 13px; line-height: 24px; color: color-mix(in srgb, var(--color-text) 70%, transparent); }
 
+  .brands-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); border-top: 1px solid var(--color-divider); border-left: 1px solid var(--color-divider); }
+  .brands-grid li { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 32px 16px; border-right: 1px solid var(--color-divider); border-bottom: 1px solid var(--color-divider); transition: background .4s; }
+  .brands-grid li:hover { background: var(--color-accent-100); }
+  .brands-grid img { height: 56px; width: 100%; max-width: 88px; object-fit: contain; opacity: .8; transition: opacity .3s; }
+  .brands-grid li:hover img { opacity: 1; }
+  .brands-grid span { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; font-weight: 600; color: color-mix(in srgb, var(--color-text) 70%, transparent); }
+  @media (max-width: 720px) { .brands-grid { grid-template-columns: repeat(2, 1fr); } .brands-grid img { height: 44px; } }
+
   .lines-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: clamp(24px, 3vw, 48px); }
   .line-card { position: relative; display: block; border: 1px solid var(--color-divider); padding: 28px 24px; color: var(--color-text); transition: transform .5s cubic-bezier(.2,.7,.2,1), background .4s; }
   .line-card:hover { transform: translateY(-8px); background: var(--color-accent-100); }
@@ -234,6 +242,26 @@
     </div>
     <p class="fiche-foot">Orçamentos respondidos no WhatsApp em horário comercial.</p>
   </div>
+</section>
+
+<section id="marcas">
+  <div data-reveal>
+    <span class="kicker">Marcas que atendemos</span>
+    <hr class="rule">
+    <h2 class="section-title">Peças para as marcas que rodam em BH.</h2>
+  </div>
+  <ul class="brands-grid" data-reveal>
+    <li><img src="images/marcas/nissan.svg" alt="Nissan" loading="lazy"><span>Nissan</span></li>
+    <li><img src="images/marcas/chevrolet.svg" alt="Chevrolet" loading="lazy"><span>Chevrolet</span></li>
+    <li><img src="images/marcas/honda.svg" alt="Honda" loading="lazy"><span>Honda</span></li>
+    <li><img src="images/marcas/fiat.svg" alt="Fiat" loading="lazy"><span>Fiat</span></li>
+    <li><img src="images/marcas/mercedes.svg" alt="Mercedes-Benz" loading="lazy"><span>Mercedes</span></li>
+    <li><img src="images/marcas/ford.svg" alt="Ford" loading="lazy"><span>Ford</span></li>
+    <li><img src="images/marcas/bmw.svg" alt="BMW" loading="lazy"><span>BMW</span></li>
+    <li><img src="images/marcas/hyundai.svg" alt="Hyundai" loading="lazy"><span>Hyundai</span></li>
+    <li><img src="images/marcas/volkswagen.svg" alt="Volkswagen" loading="lazy"><span>Volkswagen</span></li>
+    <li><img src="images/marcas/renault.svg" alt="Renault" loading="lazy"><span>Renault</span></li>
+  </ul>
 </section>
 
 <section id="linhas">
